@@ -2,19 +2,8 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Separator } from "@/components/ui/separator";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -86,52 +75,50 @@ const navItems = [
   { label: "設定", href: "#", active: false },
 ];
 
-function getStatusBadgeVariant(status: string) {
+function getStatusBadgeClass(status: string) {
   switch (status) {
     case "完了":
-      return "default" as const;
+      return "badge-glass badge-success";
     case "進行中":
-      return "secondary" as const;
+      return "badge-glass badge-info";
     case "レビュー":
-      return "outline" as const;
+      return "badge-glass badge-warning";
     case "未着手":
-      return "outline" as const;
+      return "badge-glass";
     default:
-      return "default" as const;
+      return "badge-glass";
   }
 }
 
-function getPriorityBadgeVariant(priority: string) {
+function getPriorityBadgeClass(priority: string) {
   switch (priority) {
     case "高":
-      return "destructive" as const;
+      return "badge-glass badge-danger";
     case "中":
-      return "secondary" as const;
+      return "badge-glass badge-warning";
     case "低":
-      return "outline" as const;
+      return "badge-glass";
     default:
-      return "default" as const;
+      return "badge-glass";
   }
 }
 
 function Sidebar() {
   return (
     <div className="flex h-full flex-col">
-      <div className="p-4">
-        <Link href="/" className="text-xl font-bold">
+      <div className="p-6">
+        <Link href="/" className="text-xl font-bold text-[var(--text-primary)]">
           Sample Dashboard
         </Link>
       </div>
-      <Separator />
+      <div className="h-px bg-[var(--glass-border)] mx-4" />
       <nav className="flex-1 p-4">
-        <ul className="space-y-2">
+        <ul className="space-y-1">
           {navItems.map((item) => (
             <li key={item.label}>
               <Link
                 href={item.href}
-                className={`block rounded-md px-3 py-2 text-sm ${
-                  item.active ? "bg-accent font-medium" : "hover:bg-accent"
-                }`}
+                className={`sidebar-nav-item ${item.active ? "active" : ""}`}
               >
                 {item.label}
               </Link>
@@ -139,19 +126,19 @@ function Sidebar() {
           ))}
         </ul>
       </nav>
-      <Separator />
+      <div className="h-px bg-[var(--glass-border)] mx-4" />
       <div className="p-4">
         <div className="flex items-center gap-3">
-          <Avatar>
+          <Avatar className="h-10 w-10 border border-[var(--glass-border)]">
             <AvatarImage src="" />
-            <AvatarFallback>テ</AvatarFallback>
+            <AvatarFallback className="bg-[var(--glass-bg)] text-[var(--text-primary)]">テ</AvatarFallback>
           </Avatar>
           <div className="flex-1">
-            <p className="text-sm font-medium">テスト 名前</p>
-            <p className="text-xs text-muted-foreground">test@example.com</p>
+            <p className="text-sm font-medium text-[var(--text-primary)]">テスト 名前</p>
+            <p className="text-xs text-[var(--text-tertiary)]">test@example.com</p>
           </div>
         </div>
-        <Button variant="outline" className="mt-4 w-full" asChild>
+        <Button className="btn-secondary mt-4 w-full rounded-full" asChild>
           <Link href="/">ログアウト</Link>
         </Button>
       </div>
@@ -161,51 +148,55 @@ function Sidebar() {
 
 export default function DashboardPage() {
   return (
-    <div className="flex min-h-screen">
+    <div className="relative flex min-h-screen overflow-hidden">
+      {/* 背景グロー */}
+      <div className="bg-glow bg-glow-1" />
+      <div className="bg-glow bg-glow-2" />
+
       {/* Sidebar - Desktop */}
-      <aside className="hidden w-64 border-r lg:block">
+      <aside className="hidden w-64 glass-thin lg:block fixed left-0 top-0 h-screen z-40">
         <Sidebar />
       </aside>
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col lg:ml-64">
         {/* Header */}
-        <header className="flex h-16 items-center justify-between border-b px-4">
+        <header className="glass-thin sticky top-0 z-30 flex h-16 items-center justify-between px-4 border-b border-[var(--glass-border)]">
           <div className="flex items-center gap-4">
             {/* Mobile Menu */}
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon" className="lg:hidden">
-                  ☰
+                <Button className="btn-ghost lg:hidden">
+                  <span className="text-lg">&#9776;</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-64 p-0">
+              <SheetContent side="left" className="w-64 p-0 glass-thin border-r border-[var(--glass-border)]">
                 <Sidebar />
               </SheetContent>
             </Sheet>
-            <h1 className="text-xl font-bold">ダッシュボード</h1>
+            <h1 className="text-xl font-bold text-[var(--text-primary)]">ダッシュボード</h1>
           </div>
           <div className="flex items-center gap-4">
-            <Input placeholder="検索..." className="hidden w-64 md:block" />
-            <Button variant="outline" size="icon">
-              🔔
+            <Input placeholder="検索..." className="input-glass hidden w-64 md:block" />
+            <Button className="btn-ghost">
+              <span className="text-lg">&#128276;</span>
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Avatar className="h-8 w-8">
+                <Button className="btn-ghost p-0">
+                  <Avatar className="h-8 w-8 border border-[var(--glass-border)]">
                     <AvatarImage src="" />
-                    <AvatarFallback>テ</AvatarFallback>
+                    <AvatarFallback className="bg-[var(--glass-bg)] text-[var(--text-primary)]">テ</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>マイアカウント</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>プロフィール</DropdownMenuItem>
-                <DropdownMenuItem>設定</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>ログアウト</DropdownMenuItem>
+              <DropdownMenuContent align="end" className="glass-thick border-[var(--glass-border)]">
+                <DropdownMenuLabel className="text-[var(--text-primary)]">マイアカウント</DropdownMenuLabel>
+                <DropdownMenuSeparator className="bg-[var(--glass-border)]" />
+                <DropdownMenuItem className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-bg-hover)]">プロフィール</DropdownMenuItem>
+                <DropdownMenuItem className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-bg-hover)]">設定</DropdownMenuItem>
+                <DropdownMenuSeparator className="bg-[var(--glass-border)]" />
+                <DropdownMenuItem className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-bg-hover)]">ログアウト</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -215,149 +206,136 @@ export default function DashboardPage() {
         <main className="flex-1 p-6">
           {/* Stats Row */}
           <div className="mb-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat) => (
-              <Card key={stat.label}>
-                <CardHeader className="pb-2">
-                  <CardDescription>{stat.label}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className={`text-3xl font-bold ${stat.variant === "destructive" ? "text-destructive" : ""}`}>
-                    {stat.value}
-                  </p>
-                </CardContent>
-              </Card>
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className="bento-card glass-shimmer animate-bento"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <p className="text-label text-[var(--text-secondary)]">{stat.label}</p>
+                <p className={`text-stat mt-2 ${stat.variant === "destructive" ? "text-[var(--accent-red)]" : "text-gradient"}`}>
+                  {stat.value}
+                </p>
+              </div>
             ))}
           </div>
 
           {/* Bento Grid */}
-          <div className="mb-6 grid gap-4 md:grid-cols-4 md:grid-rows-2">
+          <div className="mb-6 bento-grid !p-0">
             {/* タスク進捗チャート - 2x2 */}
-            <Card className="md:col-span-2 md:row-span-2">
-              <CardHeader>
-                <CardTitle>タスク進捗</CardTitle>
-                <CardDescription>プロジェクトごとの進捗状況</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
+            <div className="bento-card bento-2x2 glass-shimmer animate-bento">
+              <div>
+                <h3 className="text-card-title">タスク進捗</h3>
+                <p className="text-sm text-[var(--text-secondary)] mt-1">プロジェクトごとの進捗状況</p>
+              </div>
+              <div className="mt-6 space-y-5">
                 {projectProgress.map((project) => (
                   <div key={project.name}>
-                    <div className="mb-1 flex justify-between text-sm">
-                      <span>{project.name}</span>
-                      <span>{project.progress}%</span>
+                    <div className="mb-2 flex justify-between text-sm">
+                      <span className="text-[var(--text-primary)]">{project.name}</span>
+                      <span className="text-[var(--text-secondary)]">{project.progress}%</span>
                     </div>
-                    <div className="h-2 w-full rounded-full bg-secondary">
+                    <div className="progress-bar-glass h-2">
                       <div
-                        className="h-2 rounded-full bg-primary"
+                        className="progress-bar-fill"
                         style={{ width: `${project.progress}%` }}
                       />
                     </div>
                   </div>
                 ))}
-              </CardContent>
-            </Card>
+              </div>
+            </div>
 
             {/* 最近のアクティビティ - 1x2 */}
-            <Card className="md:col-span-1 md:row-span-2">
-              <CardHeader>
-                <CardTitle>アクティビティ</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {activities.map((activity, i) => (
-                    <div key={i} className="border-l-2 border-muted pl-3">
-                      <p className="text-sm font-medium">{activity.user}</p>
-                      <p className="text-xs text-muted-foreground">{activity.action}</p>
-                      <p className="text-xs text-muted-foreground">{activity.time}</p>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <div className="bento-card bento-1x2 glass-shimmer animate-bento">
+              <h3 className="text-card-title mb-4">アクティビティ</h3>
+              <div className="space-y-4 flex-1">
+                {activities.map((activity, i) => (
+                  <div key={i} className="border-l-2 border-[var(--accent-blue)] pl-3">
+                    <p className="text-sm font-medium text-[var(--text-primary)]">{activity.user}</p>
+                    <p className="text-xs text-[var(--text-secondary)]">{activity.action}</p>
+                    <p className="text-xs text-[var(--text-tertiary)]">{activity.time}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-            {/* 今週の予定 - 2x1（だが1x1に変更して空間調整） */}
             {/* チームメンバー - 1x1 */}
-            <Card className="md:col-span-1 md:row-span-1">
-              <CardHeader className="pb-2">
-                <CardTitle>チームメンバー</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {teamMembers.map((member) => (
-                    <Avatar key={member.name} className="h-8 w-8">
-                      <AvatarFallback>{member.initials}</AvatarFallback>
-                    </Avatar>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <div className="bento-card glass-shimmer animate-bento">
+              <h3 className="text-card-title mb-4">チームメンバー</h3>
+              <div className="flex flex-wrap gap-2">
+                {teamMembers.map((member) => (
+                  <Avatar key={member.name} className="h-9 w-9 border border-[var(--glass-border)]">
+                    <AvatarFallback className="bg-[var(--glass-bg)] text-[var(--text-primary)] text-sm">
+                      {member.initials}
+                    </AvatarFallback>
+                  </Avatar>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Additional Row */}
           <div className="mb-6 grid gap-4 md:grid-cols-3">
             {/* 今週の予定 */}
-            <Card className="md:col-span-2">
-              <CardHeader>
-                <CardTitle>今週の予定</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex justify-between">
-                  {weekSchedule.map((day) => (
-                    <div key={day.day} className="text-center">
-                      <p className="text-sm font-medium">{day.day}</p>
-                      <p className="text-2xl font-bold">{day.tasks}</p>
-                      <p className="text-xs text-muted-foreground">タスク</p>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <div className="bento-card md:col-span-2 glass-shimmer animate-bento">
+              <h3 className="text-card-title mb-6">今週の予定</h3>
+              <div className="flex justify-between">
+                {weekSchedule.map((day) => (
+                  <div key={day.day} className="text-center glass-frost px-4 py-3 rounded-xl">
+                    <p className="text-sm font-medium text-[var(--text-secondary)]">{day.day}</p>
+                    <p className="text-2xl font-bold text-gradient mt-1">{day.tasks}</p>
+                    <p className="text-xs text-[var(--text-tertiary)]">タスク</p>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {/* クイックアクション */}
-            <Card>
-              <CardHeader>
-                <CardTitle>クイックアクション</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <Button className="w-full">新規タスク</Button>
-                <Button variant="outline" className="w-full">新規プロジェクト</Button>
-              </CardContent>
-            </Card>
+            <div className="bento-card glass-shimmer animate-bento">
+              <h3 className="text-card-title mb-4">クイックアクション</h3>
+              <div className="space-y-3">
+                <Button className="btn-primary w-full rounded-full">新規タスク</Button>
+                <Button className="btn-secondary w-full rounded-full">新規プロジェクト</Button>
+              </div>
+            </div>
           </div>
 
           {/* Tasks Table */}
-          <Card>
-            <CardHeader>
-              <CardTitle>タスク一覧</CardTitle>
-              <CardDescription>最新のタスク状況</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>タスク名</TableHead>
-                    <TableHead>担当者</TableHead>
-                    <TableHead>ステータス</TableHead>
-                    <TableHead>期限</TableHead>
-                    <TableHead>優先度</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
+          <div className="bento-card glass-shimmer animate-bento">
+            <div className="mb-6">
+              <h3 className="text-card-title">タスク一覧</h3>
+              <p className="text-sm text-[var(--text-secondary)] mt-1">最新のタスク状況</p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="table-glass">
+                <thead>
+                  <tr>
+                    <th>タスク名</th>
+                    <th>担当者</th>
+                    <th>ステータス</th>
+                    <th>期限</th>
+                    <th>優先度</th>
+                  </tr>
+                </thead>
+                <tbody>
                   {tasks.map((task) => (
-                    <TableRow key={task.name}>
-                      <TableCell className="font-medium">{task.name}</TableCell>
-                      <TableCell>{task.assignee}</TableCell>
-                      <TableCell>
-                        <Badge variant={getStatusBadgeVariant(task.status)}>{task.status}</Badge>
-                      </TableCell>
-                      <TableCell>{task.deadline}</TableCell>
-                      <TableCell>
-                        <Badge variant={getPriorityBadgeVariant(task.priority)}>{task.priority}</Badge>
-                      </TableCell>
-                    </TableRow>
+                    <tr key={task.name}>
+                      <td className="font-medium">{task.name}</td>
+                      <td>{task.assignee}</td>
+                      <td>
+                        <span className={getStatusBadgeClass(task.status)}>{task.status}</span>
+                      </td>
+                      <td>{task.deadline}</td>
+                      <td>
+                        <span className={getPriorityBadgeClass(task.priority)}>{task.priority}</span>
+                      </td>
+                    </tr>
                   ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </main>
       </div>
     </div>

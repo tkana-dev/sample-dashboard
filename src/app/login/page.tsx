@@ -3,12 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Separator } from "@/components/ui/separator";
 
 export default function LoginPage() {
   const [loginEmail, setLoginEmail] = useState("");
@@ -106,156 +104,190 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <Link href="/" className="mb-4 text-xl font-bold">
+    <div className="relative flex min-h-screen items-center justify-center p-4 overflow-hidden">
+      {/* 背景グロー */}
+      <div className="bg-glow bg-glow-1" />
+      <div className="bg-glow bg-glow-2" />
+
+      <div className="glass-thick w-full max-w-md p-8 animate-bento">
+        <div className="text-center mb-8">
+          <Link href="/" className="text-xl font-bold text-[var(--text-primary)] hover:text-gradient transition-colors">
             Sample Dashboard
           </Link>
-          <CardTitle>アカウント</CardTitle>
-          <CardDescription>ログインまたは新規登録してください</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Tabs defaultValue="login">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="login">ログイン</TabsTrigger>
-              <TabsTrigger value="register">新規登録</TabsTrigger>
-            </TabsList>
+          <h1 className="text-card-title mt-4">アカウント</h1>
+          <p className="text-sm text-[var(--text-secondary)] mt-1">ログインまたは新規登録してください</p>
+        </div>
 
-            {/* Login Tab */}
-            <TabsContent value="login">
-              <form onSubmit={handleLogin} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="login-email">メールアドレス</Label>
-                  <Input
-                    id="login-email"
-                    type="email"
-                    placeholder="user@example.com"
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                  />
-                  {loginErrors.email && (
-                    <p className="text-sm text-destructive">{loginErrors.email}</p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="login-password">パスワード</Label>
-                  <Input
-                    id="login-password"
-                    type="password"
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                  />
-                  {loginErrors.password && (
-                    <p className="text-sm text-destructive">{loginErrors.password}</p>
-                  )}
-                </div>
-                <div className="text-right">
-                  <Link href="#" className="text-sm text-muted-foreground hover:underline">
-                    パスワードを忘れた方はこちら
-                  </Link>
-                </div>
-                <Button type="submit" className="w-full">
-                  ログイン
-                </Button>
+        <Tabs defaultValue="login" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 glass-frost p-1 rounded-full mb-6">
+            <TabsTrigger
+              value="login"
+              className="rounded-full py-2 text-sm font-medium text-[var(--text-secondary)] data-[state=active]:bg-[var(--glass-bg-active)] data-[state=active]:text-[var(--text-primary)] transition-all"
+            >
+              ログイン
+            </TabsTrigger>
+            <TabsTrigger
+              value="register"
+              className="rounded-full py-2 text-sm font-medium text-[var(--text-secondary)] data-[state=active]:bg-[var(--glass-bg-active)] data-[state=active]:text-[var(--text-primary)] transition-all"
+            >
+              新規登録
+            </TabsTrigger>
+          </TabsList>
 
-                <div className="relative">
-                  <div className="absolute inset-0 flex items-center">
-                    <Separator className="w-full" />
-                  </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-background px-2 text-muted-foreground">または</span>
-                  </div>
-                </div>
-
-                <div className="grid gap-2">
-                  <Button variant="outline" type="button" className="w-full">
-                    Googleでログイン
-                  </Button>
-                  <Button variant="outline" type="button" className="w-full">
-                    GitHubでログイン
-                  </Button>
-                </div>
-              </form>
-            </TabsContent>
-
-            {/* Register Tab */}
-            <TabsContent value="register">
-              <form onSubmit={handleRegister} className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="register-name">名前</Label>
-                  <Input
-                    id="register-name"
-                    type="text"
-                    placeholder="テスト 名前"
-                    value={registerName}
-                    onChange={(e) => setRegisterName(e.target.value)}
-                  />
-                  {registerErrors.name && (
-                    <p className="text-sm text-destructive">{registerErrors.name}</p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="register-email">メールアドレス</Label>
-                  <Input
-                    id="register-email"
-                    type="email"
-                    placeholder="user@example.com"
-                    value={registerEmail}
-                    onChange={(e) => setRegisterEmail(e.target.value)}
-                  />
-                  {registerErrors.email && (
-                    <p className="text-sm text-destructive">{registerErrors.email}</p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="register-password">パスワード</Label>
-                  <Input
-                    id="register-password"
-                    type="password"
-                    value={registerPassword}
-                    onChange={(e) => setRegisterPassword(e.target.value)}
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    8文字以上、英字と数字を含む
-                  </p>
-                  {registerErrors.password && (
-                    <p className="text-sm text-destructive">{registerErrors.password}</p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="register-confirm-password">パスワード確認</Label>
-                  <Input
-                    id="register-confirm-password"
-                    type="password"
-                    value={registerConfirmPassword}
-                    onChange={(e) => setRegisterConfirmPassword(e.target.value)}
-                  />
-                  {registerErrors.confirmPassword && (
-                    <p className="text-sm text-destructive">{registerErrors.confirmPassword}</p>
-                  )}
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Checkbox
-                    id="terms"
-                    checked={agreeToTerms}
-                    onCheckedChange={(checked) => setAgreeToTerms(checked as boolean)}
-                  />
-                  <Label htmlFor="terms" className="text-sm font-normal">
-                    <Link href="#" className="underline">利用規約</Link>に同意します
-                  </Label>
-                </div>
-                {registerErrors.terms && (
-                  <p className="text-sm text-destructive">{registerErrors.terms}</p>
+          {/* Login Tab */}
+          <TabsContent value="login">
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="login-email" className="text-sm text-[var(--text-secondary)]">
+                  メールアドレス
+                </Label>
+                <Input
+                  id="login-email"
+                  type="email"
+                  placeholder="user@example.com"
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  className="input-glass w-full"
+                />
+                {loginErrors.email && (
+                  <p className="text-sm text-[var(--accent-red)]">{loginErrors.email}</p>
                 )}
-                <Button type="submit" className="w-full">
-                  新規登録
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="login-password" className="text-sm text-[var(--text-secondary)]">
+                  パスワード
+                </Label>
+                <Input
+                  id="login-password"
+                  type="password"
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  className="input-glass w-full"
+                />
+                {loginErrors.password && (
+                  <p className="text-sm text-[var(--accent-red)]">{loginErrors.password}</p>
+                )}
+              </div>
+              <div className="text-right">
+                <Link href="#" className="text-sm text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-colors">
+                  パスワードを忘れた方はこちら
+                </Link>
+              </div>
+              <Button type="submit" className="btn-primary w-full rounded-full py-3">
+                ログイン
+              </Button>
+
+              <div className="relative my-6">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full h-px bg-[var(--glass-border)]" />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="px-3 text-[var(--text-tertiary)]" style={{ background: 'transparent' }}>
+                    または
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid gap-3">
+                <Button type="button" className="btn-secondary w-full rounded-full">
+                  Googleでログイン
                 </Button>
-              </form>
-            </TabsContent>
-          </Tabs>
-        </CardContent>
-      </Card>
+                <Button type="button" className="btn-secondary w-full rounded-full">
+                  GitHubでログイン
+                </Button>
+              </div>
+            </form>
+          </TabsContent>
+
+          {/* Register Tab */}
+          <TabsContent value="register">
+            <form onSubmit={handleRegister} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="register-name" className="text-sm text-[var(--text-secondary)]">
+                  名前
+                </Label>
+                <Input
+                  id="register-name"
+                  type="text"
+                  placeholder="テスト 名前"
+                  value={registerName}
+                  onChange={(e) => setRegisterName(e.target.value)}
+                  className="input-glass w-full"
+                />
+                {registerErrors.name && (
+                  <p className="text-sm text-[var(--accent-red)]">{registerErrors.name}</p>
+                )}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="register-email" className="text-sm text-[var(--text-secondary)]">
+                  メールアドレス
+                </Label>
+                <Input
+                  id="register-email"
+                  type="email"
+                  placeholder="user@example.com"
+                  value={registerEmail}
+                  onChange={(e) => setRegisterEmail(e.target.value)}
+                  className="input-glass w-full"
+                />
+                {registerErrors.email && (
+                  <p className="text-sm text-[var(--accent-red)]">{registerErrors.email}</p>
+                )}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="register-password" className="text-sm text-[var(--text-secondary)]">
+                  パスワード
+                </Label>
+                <Input
+                  id="register-password"
+                  type="password"
+                  value={registerPassword}
+                  onChange={(e) => setRegisterPassword(e.target.value)}
+                  className="input-glass w-full"
+                />
+                <p className="text-xs text-[var(--text-tertiary)]">
+                  8文字以上、英字と数字を含む
+                </p>
+                {registerErrors.password && (
+                  <p className="text-sm text-[var(--accent-red)]">{registerErrors.password}</p>
+                )}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="register-confirm-password" className="text-sm text-[var(--text-secondary)]">
+                  パスワード確認
+                </Label>
+                <Input
+                  id="register-confirm-password"
+                  type="password"
+                  value={registerConfirmPassword}
+                  onChange={(e) => setRegisterConfirmPassword(e.target.value)}
+                  className="input-glass w-full"
+                />
+                {registerErrors.confirmPassword && (
+                  <p className="text-sm text-[var(--accent-red)]">{registerErrors.confirmPassword}</p>
+                )}
+              </div>
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="terms"
+                  checked={agreeToTerms}
+                  onCheckedChange={(checked) => setAgreeToTerms(checked as boolean)}
+                  className="border-[var(--glass-border)] data-[state=checked]:bg-[var(--accent-blue)] data-[state=checked]:border-[var(--accent-blue)]"
+                />
+                <Label htmlFor="terms" className="text-sm font-normal text-[var(--text-secondary)]">
+                  <Link href="#" className="underline text-[var(--accent-blue)]">利用規約</Link>に同意します
+                </Label>
+              </div>
+              {registerErrors.terms && (
+                <p className="text-sm text-[var(--accent-red)]">{registerErrors.terms}</p>
+              )}
+              <Button type="submit" className="btn-primary w-full rounded-full py-3">
+                新規登録
+              </Button>
+            </form>
+          </TabsContent>
+        </Tabs>
+      </div>
     </div>
   );
 }

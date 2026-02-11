@@ -75,31 +75,40 @@ const navItems = [
   { label: "設定", href: "#", active: false },
 ];
 
-function getStatusBadgeClass(status: string) {
+const badgeBaseStyle: React.CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  padding: "4px 12px",
+  borderRadius: "999px",
+  fontSize: "12px",
+  fontWeight: 500,
+};
+
+function getStatusBadgeStyle(status: string): React.CSSProperties {
   switch (status) {
     case "完了":
-      return "badge-glass badge-success";
+      return { ...badgeBaseStyle, background: "rgba(80, 200, 120, 0.15)", color: "var(--accent-green)" };
     case "進行中":
-      return "badge-glass badge-info";
+      return { ...badgeBaseStyle, background: "rgba(100, 140, 255, 0.15)", color: "var(--accent-blue)" };
     case "レビュー":
-      return "badge-glass badge-warning";
+      return { ...badgeBaseStyle, background: "rgba(255, 180, 50, 0.15)", color: "var(--accent-orange)" };
     case "未着手":
-      return "badge-glass";
+      return { ...badgeBaseStyle, background: "rgba(255, 255, 255, 0.08)", color: "var(--text-secondary)" };
     default:
-      return "badge-glass";
+      return { ...badgeBaseStyle, background: "rgba(255, 255, 255, 0.08)", color: "var(--text-secondary)" };
   }
 }
 
-function getPriorityBadgeClass(priority: string) {
+function getPriorityBadgeStyle(priority: string): React.CSSProperties {
   switch (priority) {
     case "高":
-      return "badge-glass badge-danger";
+      return { ...badgeBaseStyle, background: "rgba(255, 80, 80, 0.15)", color: "var(--accent-red)" };
     case "中":
-      return "badge-glass badge-warning";
+      return { ...badgeBaseStyle, background: "rgba(255, 180, 50, 0.15)", color: "var(--accent-orange)" };
     case "低":
-      return "badge-glass";
+      return { ...badgeBaseStyle, background: "rgba(255, 255, 255, 0.08)", color: "var(--text-secondary)" };
     default:
-      return "badge-glass";
+      return { ...badgeBaseStyle, background: "rgba(255, 255, 255, 0.08)", color: "var(--text-secondary)" };
   }
 }
 
@@ -324,11 +333,11 @@ export default function DashboardPage() {
                       <td className="font-medium">{task.name}</td>
                       <td>{task.assignee}</td>
                       <td>
-                        <span className={getStatusBadgeClass(task.status)}>{task.status}</span>
+                        <span style={getStatusBadgeStyle(task.status)}>{task.status}</span>
                       </td>
                       <td>{task.deadline}</td>
                       <td>
-                        <span className={getPriorityBadgeClass(task.priority)}>{task.priority}</span>
+                        <span style={getPriorityBadgeStyle(task.priority)}>{task.priority}</span>
                       </td>
                     </tr>
                   ))}

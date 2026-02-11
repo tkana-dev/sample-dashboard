@@ -2,14 +2,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
 
 const features = [
   {
@@ -77,178 +69,407 @@ const pricingPlans = [
 export default function LandingPage() {
   return (
     <div className="min-h-screen">
-      {/* Header */}
-      <header className="border-b">
+      {/* Header - Glass Navigation */}
+      <header className="nav-glass" role="banner">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <div className="font-bold text-xl">Sample Dashboard</div>
-          <NavigationMenu>
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()} href="#features">
+          <Link
+            href="/"
+            className="text-title text-gradient font-bold"
+            aria-label="Sample Dashboard ホーム"
+          >
+            Sample Dashboard
+          </Link>
+
+          <nav aria-label="メインナビゲーション">
+            <ul className="flex items-center gap-2" role="list">
+              <li>
+                <a href="#features" className="nav-item">
                   Features
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()} href="#pricing">
+                </a>
+              </li>
+              <li>
+                <a href="#pricing" className="nav-item">
                   Pricing
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()} asChild>
-                  <Link href="/login">Login</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+                </a>
+              </li>
+              <li>
+                <Link href="/login" className="nav-item">
+                  Login
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
           <Link href="/login">
-            <Button>Get Started</Button>
+            <Button className="btn-glass-primary">
+              Get Started
+            </Button>
           </Link>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="container mx-auto px-4 py-24 text-center">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-          プロジェクト管理を、もっとシンプルに。
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-          チームのタスク、進捗、コミュニケーションを一つの場所で管理。無料で始められます。
-        </p>
-        <div className="mt-10 flex items-center justify-center gap-4">
-          <Link href="/login">
-            <Button size="lg">無料で始める</Button>
-          </Link>
-          <Button variant="outline" size="lg">デモを見る</Button>
+      {/* Main Content */}
+      <main id="main-content">
+        {/* Hero Section */}
+        <section
+          className="container mx-auto px-4 py-24 text-center"
+          aria-labelledby="hero-heading"
+        >
+          <h1
+            id="hero-heading"
+            className="text-display animate-fade-in-up"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            プロジェクト管理を、
+            <br className="hidden sm:block" />
+            <span className="text-gradient">もっとシンプルに。</span>
+          </h1>
+          <p
+            className="mx-auto mt-6 max-w-2xl text-body-lg animate-fade-in-up stagger-1"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            チームのタスク、進捗、コミュニケーションを一つの場所で管理。無料で始められます。
+          </p>
+          <div className="mt-10 flex items-center justify-center gap-4 animate-fade-in-up stagger-2">
+            <Link href="/login">
+              <Button className="btn-glass-primary" size="lg">
+                無料で始める
+              </Button>
+            </Link>
+            <Button className="btn-glass" size="lg">
+              デモを見る
+            </Button>
+          </div>
+        </section>
+
+        {/* Decorative Separator */}
+        <div
+          className="container mx-auto px-4"
+          role="presentation"
+          aria-hidden="true"
+        >
+          <div className="h-px bg-gradient-to-r from-transparent via-[var(--glass-border-strong)] to-transparent" />
         </div>
-      </section>
 
-      <Separator />
+        {/* Features Section - Bento Grid */}
+        <section
+          id="features"
+          className="container mx-auto px-4 py-24"
+          aria-labelledby="features-heading"
+        >
+          <h2
+            id="features-heading"
+            className="mb-12 text-center text-headline animate-fade-in-up"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Features
+          </h2>
 
-      {/* Features Section - Bento Grid */}
-      <section id="features" className="container mx-auto px-4 py-24">
-        <h2 className="mb-12 text-center text-3xl font-bold">Features</h2>
-        {/*
-          Layout (3 rows x 4 cols):
-          Row 1: [タスク管理] [タスク管理] [コラボ    ] [コラボ    ]
-          Row 2: [タスク管理] [タスク管理] [ガント    ] [ワークフロー]
-          Row 3: [レポート  ] [API連携  ] [API連携   ] [ガント    ]
-
-          But ガント needs to be 1x2, so adjusted:
-          Row 1: [タスク管理] [タスク管理] [コラボ    ] [コラボ    ]
-          Row 2: [タスク管理] [タスク管理] [ワークフロー] [ガント    ]
-          Row 3: [レポート  ] [API連携  ] [API連携   ] [ガント    ]
-        */}
-        <div className="grid grid-cols-4 grid-rows-3 gap-4">
-          {/* タスク管理 - 2x2 */}
-          <Card className="col-span-2 row-span-2 flex min-h-[296px] flex-col">
-            <CardHeader>
-              <CardTitle>{features[0].title}</CardTitle>
-            </CardHeader>
-            <CardContent className="flex-1">
-              <CardDescription className="text-base">{features[0].description}</CardDescription>
-            </CardContent>
-          </Card>
-
-          {/* リアルタイムコラボレーション - 2x1 */}
-          <Card className="col-span-2 row-span-1 flex min-h-[140px] flex-col">
-            <CardHeader className="pb-2">
-              <CardTitle>{features[1].title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>{features[1].description}</CardDescription>
-            </CardContent>
-          </Card>
-
-          {/* カスタムワークフロー - 1x1 */}
-          <Card className="col-span-1 row-span-1 flex min-h-[140px] flex-col">
-            <CardHeader className="pb-2">
-              <CardTitle>{features[3].title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>{features[3].description}</CardDescription>
-            </CardContent>
-          </Card>
-
-          {/* ガントチャート - 1x2 */}
-          <Card className="col-span-1 row-span-2 flex min-h-[296px] flex-col">
-            <CardHeader>
-              <CardTitle>{features[2].title}</CardTitle>
-            </CardHeader>
-            <CardContent className="flex-1">
-              <CardDescription>{features[2].description}</CardDescription>
-            </CardContent>
-          </Card>
-
-          {/* レポート & 分析 - 1x1 */}
-          <Card className="col-span-1 row-span-1 flex min-h-[140px] flex-col">
-            <CardHeader className="pb-2">
-              <CardTitle>{features[4].title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>{features[4].description}</CardDescription>
-            </CardContent>
-          </Card>
-
-          {/* API連携 - 2x1 */}
-          <Card className="col-span-2 row-span-1 flex min-h-[140px] flex-col">
-            <CardHeader className="pb-2">
-              <CardTitle>{features[5].title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <CardDescription>{features[5].description}</CardDescription>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      <Separator />
-
-      {/* Pricing Section */}
-      <section id="pricing" className="container mx-auto px-4 py-24">
-        <h2 className="mb-12 text-center text-3xl font-bold">Pricing</h2>
-        <div className="grid gap-8 md:grid-cols-3">
-          {pricingPlans.map((plan) => (
-            <Card key={plan.name} className={plan.recommended ? "border-primary" : ""}>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle>{plan.name}</CardTitle>
-                  {plan.recommended && <Badge>おすすめ</Badge>}
-                </div>
-                <div className="mt-4">
-                  <span className="text-4xl font-bold">{plan.price}</span>
-                  <span className="text-muted-foreground">{plan.period}</span>
-                </div>
-                <CardDescription>{plan.description}</CardDescription>
+          {/* Bento Grid Layout */}
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[minmax(140px,auto)]"
+            role="list"
+            aria-label="機能一覧"
+          >
+            {/* タスク管理 - 2x2 */}
+            <article
+              className="bento-item bento-2x2 animate-fade-in-up stagger-1"
+              role="listitem"
+            >
+              <CardHeader className="p-0 pb-4">
+                <CardTitle className="text-title" style={{ color: 'var(--text-primary)' }}>
+                  {features[0].title}
+                </CardTitle>
               </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  {plan.features.map((feature) => (
-                    <li key={feature}>✓ {feature}</li>
-                  ))}
-                </ul>
+              <CardContent className="p-0">
+                <CardDescription className="text-body" style={{ color: 'var(--text-secondary)' }}>
+                  {features[0].description}
+                </CardDescription>
               </CardContent>
-              <CardFooter>
-                <Button className="w-full" variant={plan.recommended ? "default" : "outline"}>
-                  {plan.cta}
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-      </section>
+              {/* Decorative gradient overlay */}
+              <div
+                className="absolute bottom-0 right-0 w-32 h-32 rounded-full opacity-20"
+                style={{
+                  background: 'radial-gradient(circle, var(--accent-blue) 0%, transparent 70%)',
+                  filter: 'blur(20px)'
+                }}
+                aria-hidden="true"
+              />
+            </article>
 
-      <Separator />
+            {/* リアルタイムコラボレーション - 2x1 */}
+            <article
+              className="bento-item bento-2x1 animate-fade-in-up stagger-2"
+              role="listitem"
+            >
+              <CardHeader className="p-0 pb-2">
+                <CardTitle className="text-title" style={{ color: 'var(--text-primary)' }}>
+                  {features[1].title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <CardDescription className="text-body-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {features[1].description}
+                </CardDescription>
+              </CardContent>
+            </article>
+
+            {/* カスタムワークフロー - 1x1 */}
+            <article
+              className="bento-item animate-fade-in-up stagger-3"
+              role="listitem"
+            >
+              <CardHeader className="p-0 pb-2">
+                <CardTitle className="text-title" style={{ color: 'var(--text-primary)' }}>
+                  {features[3].title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <CardDescription className="text-body-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {features[3].description}
+                </CardDescription>
+              </CardContent>
+            </article>
+
+            {/* ガントチャート - 1x2 */}
+            <article
+              className="bento-item bento-1x2 animate-fade-in-up stagger-4"
+              role="listitem"
+            >
+              <CardHeader className="p-0 pb-4">
+                <CardTitle className="text-title" style={{ color: 'var(--text-primary)' }}>
+                  {features[2].title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <CardDescription className="text-body-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {features[2].description}
+                </CardDescription>
+              </CardContent>
+              {/* Decorative gradient overlay */}
+              <div
+                className="absolute bottom-0 left-0 w-24 h-24 rounded-full opacity-15"
+                style={{
+                  background: 'radial-gradient(circle, var(--accent-purple) 0%, transparent 70%)',
+                  filter: 'blur(15px)'
+                }}
+                aria-hidden="true"
+              />
+            </article>
+
+            {/* レポート & 分析 - 1x1 */}
+            <article
+              className="bento-item animate-fade-in-up stagger-5"
+              role="listitem"
+            >
+              <CardHeader className="p-0 pb-2">
+                <CardTitle className="text-title" style={{ color: 'var(--text-primary)' }}>
+                  {features[4].title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <CardDescription className="text-body-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {features[4].description}
+                </CardDescription>
+              </CardContent>
+            </article>
+
+            {/* API連携 - 2x1 */}
+            <article
+              className="bento-item bento-2x1 animate-fade-in-up stagger-6"
+              role="listitem"
+            >
+              <CardHeader className="p-0 pb-2">
+                <CardTitle className="text-title" style={{ color: 'var(--text-primary)' }}>
+                  {features[5].title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <CardDescription className="text-body-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {features[5].description}
+                </CardDescription>
+              </CardContent>
+            </article>
+          </div>
+        </section>
+
+        {/* Decorative Separator */}
+        <div
+          className="container mx-auto px-4"
+          role="presentation"
+          aria-hidden="true"
+        >
+          <div className="h-px bg-gradient-to-r from-transparent via-[var(--glass-border-strong)] to-transparent" />
+        </div>
+
+        {/* Pricing Section */}
+        <section
+          id="pricing"
+          className="container mx-auto px-4 py-24"
+          aria-labelledby="pricing-heading"
+        >
+          <h2
+            id="pricing-heading"
+            className="mb-12 text-center text-headline animate-fade-in-up"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Pricing
+          </h2>
+
+          <div
+            className="grid gap-6 md:grid-cols-3"
+            role="list"
+            aria-label="料金プラン"
+          >
+            {pricingPlans.map((plan, index) => (
+              <Card
+                key={plan.name}
+                className={`
+                  card-glass card-glass-interactive relative overflow-hidden
+                  animate-fade-in-up stagger-${index + 1}
+                `}
+                style={plan.recommended ? {
+                  borderColor: 'var(--accent-blue)',
+                  boxShadow: '0 0 30px rgba(100, 140, 255, 0.2), var(--shadow-glass)'
+                } : undefined}
+                role="listitem"
+              >
+                {plan.recommended && (
+                  <div
+                    className="absolute top-0 right-0 w-40 h-40 opacity-20"
+                    style={{
+                      background: 'radial-gradient(circle, var(--accent-blue) 0%, transparent 70%)',
+                      filter: 'blur(40px)'
+                    }}
+                    aria-hidden="true"
+                  />
+                )}
+
+                <CardHeader className="relative">
+                  <div className="flex items-center justify-between">
+                    <CardTitle
+                      className="text-title"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {plan.name}
+                    </CardTitle>
+                    {plan.recommended && (
+                      <Badge className="badge-info">
+                        おすすめ
+                      </Badge>
+                    )}
+                  </div>
+                  <div className="mt-4">
+                    <span
+                      className="text-display text-gradient"
+                      aria-label={`価格: ${plan.price}${plan.period}`}
+                    >
+                      {plan.price}
+                    </span>
+                    <span
+                      className="text-body-sm"
+                      style={{ color: 'var(--text-tertiary)' }}
+                      aria-hidden="true"
+                    >
+                      {plan.period}
+                    </span>
+                  </div>
+                  <CardDescription
+                    className="text-body-sm mt-2"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {plan.description}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent>
+                  <ul
+                    className="space-y-3"
+                    aria-label={`${plan.name}プランの機能`}
+                  >
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-center gap-2 text-body-sm"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        <span
+                          className="text-[var(--status-success)]"
+                          aria-hidden="true"
+                        >
+                          ✓
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+
+                <CardFooter>
+                  <Button
+                    className={`w-full ${plan.recommended ? 'btn-glass-primary' : 'btn-glass'}`}
+                    aria-label={`${plan.name}プラン: ${plan.cta}`}
+                  >
+                    {plan.cta}
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      {/* Decorative Separator */}
+      <div
+        className="container mx-auto px-4"
+        role="presentation"
+        aria-hidden="true"
+      >
+        <div className="h-px bg-gradient-to-r from-transparent via-[var(--glass-border-strong)] to-transparent" />
+      </div>
 
       {/* Footer */}
-      <footer className="container mx-auto px-4 py-8">
+      <footer
+        className="container mx-auto px-4 py-8"
+        role="contentinfo"
+      >
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-sm text-muted-foreground">
+          <p
+            className="text-caption"
+            style={{ color: 'var(--text-tertiary)' }}
+          >
             © 2026 Sample Dashboard
           </p>
-          <nav className="flex gap-4 text-sm text-muted-foreground">
-            <Link href="#" className="hover:underline">プライバシーポリシー</Link>
-            <Link href="#" className="hover:underline">利用規約</Link>
-            <Link href="#" className="hover:underline">お問い合わせ</Link>
+          <nav aria-label="フッターナビゲーション">
+            <ul className="flex gap-6" role="list">
+              <li>
+                <Link
+                  href="#"
+                  className="text-caption hover:text-[var(--text-primary)] transition-colors"
+                  style={{ color: 'var(--text-tertiary)' }}
+                >
+                  プライバシーポリシー
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#"
+                  className="text-caption hover:text-[var(--text-primary)] transition-colors"
+                  style={{ color: 'var(--text-tertiary)' }}
+                >
+                  利用規約
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="#"
+                  className="text-caption hover:text-[var(--text-primary)] transition-colors"
+                  style={{ color: 'var(--text-tertiary)' }}
+                >
+                  お問い合わせ
+                </Link>
+              </li>
+            </ul>
           </nav>
         </div>
       </footer>

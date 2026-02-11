@@ -6,7 +6,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Separator } from "@/components/ui/separator";
 import {
   Table,
   TableBody,
@@ -86,52 +85,62 @@ const navItems = [
   { label: "設定", href: "#", active: false },
 ];
 
-function getStatusBadgeVariant(status: string) {
+function getStatusBadgeClass(status: string) {
   switch (status) {
     case "完了":
-      return "default" as const;
+      return "badge-success";
     case "進行中":
-      return "secondary" as const;
+      return "badge-info";
     case "レビュー":
-      return "outline" as const;
+      return "badge-warning";
     case "未着手":
-      return "outline" as const;
+      return "badge-glass";
     default:
-      return "default" as const;
+      return "badge-glass";
   }
 }
 
-function getPriorityBadgeVariant(priority: string) {
+function getPriorityBadgeClass(priority: string) {
   switch (priority) {
     case "高":
-      return "destructive" as const;
+      return "badge-error";
     case "中":
-      return "secondary" as const;
+      return "badge-warning";
     case "低":
-      return "outline" as const;
+      return "badge-glass";
     default:
-      return "default" as const;
+      return "badge-glass";
   }
 }
 
 function Sidebar() {
   return (
-    <div className="flex h-full flex-col">
-      <div className="p-4">
-        <Link href="/" className="text-xl font-bold">
+    <div className="flex h-full flex-col sidebar-glass">
+      <div className="p-6">
+        <Link
+          href="/"
+          className="text-title text-gradient font-bold"
+          aria-label="Sample Dashboard ホームへ戻る"
+        >
           Sample Dashboard
         </Link>
       </div>
-      <Separator />
-      <nav className="flex-1 p-4">
-        <ul className="space-y-2">
+
+      {/* Separator */}
+      <div
+        className="mx-4 h-px bg-[var(--glass-border)]"
+        role="presentation"
+        aria-hidden="true"
+      />
+
+      <nav className="flex-1 p-4" aria-label="メインナビゲーション">
+        <ul className="space-y-1" role="list">
           {navItems.map((item) => (
             <li key={item.label}>
               <Link
                 href={item.href}
-                className={`block rounded-md px-3 py-2 text-sm ${
-                  item.active ? "bg-accent font-medium" : "hover:bg-accent"
-                }`}
+                className={`sidebar-item ${item.active ? 'active' : ''}`}
+                aria-current={item.active ? 'page' : undefined}
               >
                 {item.label}
               </Link>
@@ -139,19 +148,44 @@ function Sidebar() {
           ))}
         </ul>
       </nav>
-      <Separator />
+
+      {/* Separator */}
+      <div
+        className="mx-4 h-px bg-[var(--glass-border)]"
+        role="presentation"
+        aria-hidden="true"
+      />
+
       <div className="p-4">
-        <div className="flex items-center gap-3">
-          <Avatar>
-            <AvatarImage src="" />
-            <AvatarFallback>テ</AvatarFallback>
+        <div className="flex items-center gap-3 p-3 rounded-xl glass-thin">
+          <Avatar className="border-2 border-[var(--glass-border)]">
+            <AvatarImage src="" alt="" />
+            <AvatarFallback
+              className="bg-[var(--accent-blue)]"
+              style={{ color: 'white' }}
+            >
+              テ
+            </AvatarFallback>
           </Avatar>
-          <div className="flex-1">
-            <p className="text-sm font-medium">テスト 名前</p>
-            <p className="text-xs text-muted-foreground">test@example.com</p>
+          <div className="flex-1 min-w-0">
+            <p
+              className="text-body-sm font-medium truncate"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              テスト 名前
+            </p>
+            <p
+              className="text-caption truncate"
+              style={{ color: 'var(--text-tertiary)' }}
+            >
+              test@example.com
+            </p>
           </div>
         </div>
-        <Button variant="outline" className="mt-4 w-full" asChild>
+        <Button
+          className="mt-4 w-full btn-glass"
+          asChild
+        >
           <Link href="/">ログアウト</Link>
         </Button>
       </div>
@@ -163,201 +197,484 @@ export default function DashboardPage() {
   return (
     <div className="flex min-h-screen">
       {/* Sidebar - Desktop */}
-      <aside className="hidden w-64 border-r lg:block">
+      <aside
+        className="hidden w-64 lg:block"
+        aria-label="サイドバーナビゲーション"
+      >
         <Sidebar />
       </aside>
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col">
         {/* Header */}
-        <header className="flex h-16 items-center justify-between border-b px-4">
+        <header
+          className="nav-glass flex h-16 items-center justify-between px-4"
+          role="banner"
+        >
           <div className="flex items-center gap-4">
             {/* Mobile Menu */}
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon" className="lg:hidden">
-                  ☰
+                <Button
+                  className="btn-glass lg:hidden"
+                  size="icon"
+                  aria-label="メニューを開く"
+                >
+                  <svg
+                    className="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  </svg>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-64 p-0">
+              <SheetContent side="left" className="w-64 p-0 glass-thick border-r border-[var(--glass-border)]">
                 <Sidebar />
               </SheetContent>
             </Sheet>
-            <h1 className="text-xl font-bold">ダッシュボード</h1>
+
+            <h1
+              className="text-title"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              ダッシュボード
+            </h1>
           </div>
-          <div className="flex items-center gap-4">
-            <Input placeholder="検索..." className="hidden w-64 md:block" />
-            <Button variant="outline" size="icon">
-              🔔
+
+          <div className="flex items-center gap-3">
+            <div className="hidden md:block">
+              <label htmlFor="search-input" className="sr-only">
+                検索
+              </label>
+              <Input
+                id="search-input"
+                placeholder="検索..."
+                className="input-glass w-64"
+                type="search"
+              />
+            </div>
+
+            <Button
+              className="btn-glass relative"
+              size="icon"
+              aria-label="通知を表示（未読3件）"
+            >
+              <svg
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+                />
+              </svg>
+              {/* Notification badge */}
+              <span
+                className="absolute -top-1 -right-1 min-w-4 h-4 rounded-full text-[10px] font-bold"
+                style={{
+                  background: 'var(--status-error)',
+                  color: 'white',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  paddingBottom: '1px'
+                }}
+                aria-hidden="true"
+              >
+                3
+              </span>
             </Button>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src="" />
-                    <AvatarFallback>テ</AvatarFallback>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="rounded-full"
+                  aria-label="ユーザーメニューを開く"
+                >
+                  <Avatar className="h-8 w-8 border-2 border-[var(--glass-border)]">
+                    <AvatarImage src="" alt="" />
+                    <AvatarFallback
+                      className="bg-[var(--accent-blue)]"
+                      style={{ color: 'white' }}
+                    >
+                      テ
+                    </AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuLabel>マイアカウント</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>プロフィール</DropdownMenuItem>
-                <DropdownMenuItem>設定</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>ログアウト</DropdownMenuItem>
+              <DropdownMenuContent
+                align="end"
+                className="glass-thick border-[var(--glass-border)]"
+              >
+                <DropdownMenuLabel style={{ color: 'var(--text-primary)' }}>
+                  マイアカウント
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator className="bg-[var(--glass-border)]" />
+                <DropdownMenuItem style={{ color: 'var(--text-secondary)' }}>
+                  プロフィール
+                </DropdownMenuItem>
+                <DropdownMenuItem style={{ color: 'var(--text-secondary)' }}>
+                  設定
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className="bg-[var(--glass-border)]" />
+                <DropdownMenuItem style={{ color: 'var(--text-secondary)' }}>
+                  ログアウト
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
         </header>
 
         {/* Main Content Area */}
-        <main className="flex-1 p-6">
-          {/* Stats Row */}
-          <div className="mb-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat) => (
-              <Card key={stat.label}>
-                <CardHeader className="pb-2">
-                  <CardDescription>{stat.label}</CardDescription>
+        <main id="main-content" className="flex-1 p-6" role="main">
+          {/* Stats Row - Bento Grid */}
+          <section aria-labelledby="stats-heading" className="mb-6">
+            <h2 id="stats-heading" className="sr-only">統計情報</h2>
+            <div
+              className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+              role="list"
+              aria-label="ダッシュボード統計"
+            >
+              {stats.map((stat, index) => (
+                <article
+                  key={stat.label}
+                  className={`bento-item animate-fade-in-up stagger-${index + 1}`}
+                  role="listitem"
+                >
+                  <CardHeader className="p-0 pb-2">
+                    <CardDescription
+                      className="text-body-sm"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {stat.label}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="p-0">
+                    <p
+                      className="text-display"
+                      style={{
+                        color: stat.variant === "destructive"
+                          ? 'var(--status-error)'
+                          : 'var(--text-primary)'
+                      }}
+                      aria-label={`${stat.label}: ${stat.value}`}
+                    >
+                      {stat.value}
+                    </p>
+                  </CardContent>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* Main Bento Grid */}
+          <section aria-labelledby="overview-heading" className="mb-6">
+            <h2 id="overview-heading" className="sr-only">プロジェクト概要</h2>
+            <div className="grid gap-4 grid-cols-1 md:grid-cols-4 auto-rows-[minmax(200px,auto)]">
+              {/* タスク進捗チャート - 2x2 */}
+              <Card className="bento-item bento-2x2 animate-fade-in-up stagger-1">
+                <CardHeader className="p-0 pb-4">
+                  <CardTitle
+                    className="text-title"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    タスク進捗
+                  </CardTitle>
+                  <CardDescription
+                    className="text-body-sm"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    プロジェクトごとの進捗状況
+                  </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <p className={`text-3xl font-bold ${stat.variant === "destructive" ? "text-destructive" : ""}`}>
-                    {stat.value}
-                  </p>
+                <CardContent className="p-0 space-y-4">
+                  {projectProgress.map((project) => (
+                    <div key={project.name}>
+                      <div className="mb-2 flex justify-between">
+                        <span
+                          className="text-body-sm"
+                          style={{ color: 'var(--text-primary)' }}
+                        >
+                          {project.name}
+                        </span>
+                        <span
+                          className="text-body-sm font-medium"
+                          style={{ color: 'var(--text-secondary)' }}
+                          aria-label={`${project.progress}パーセント完了`}
+                        >
+                          {project.progress}%
+                        </span>
+                      </div>
+                      <div
+                        className="h-2 w-full rounded-full overflow-hidden"
+                        style={{ background: 'var(--glass-bg)' }}
+                        role="progressbar"
+                        aria-valuenow={project.progress}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-label={`${project.name}の進捗`}
+                      >
+                        <div
+                          className="h-2 rounded-full transition-all duration-500"
+                          style={{
+                            width: `${project.progress}%`,
+                            background: `linear-gradient(90deg, var(--accent-blue), var(--accent-cyan))`
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+
+                {/* Decorative element */}
+                <div
+                  className="absolute bottom-0 right-0 w-32 h-32 rounded-full opacity-10"
+                  style={{
+                    background: 'radial-gradient(circle, var(--accent-cyan) 0%, transparent 70%)',
+                    filter: 'blur(20px)'
+                  }}
+                  aria-hidden="true"
+                />
+              </Card>
+
+              {/* 最近のアクティビティ - 1x2 */}
+              <Card className="bento-item bento-1x2 animate-fade-in-up stagger-2">
+                <CardHeader className="p-0 pb-4">
+                  <CardTitle
+                    className="text-title"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    アクティビティ
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <ul className="space-y-3" role="list" aria-label="最近のアクティビティ">
+                    {activities.map((activity, i) => (
+                      <li
+                        key={i}
+                        className="pl-4 border-l-2"
+                        style={{ borderColor: 'var(--accent-blue)' }}
+                      >
+                        <p
+                          className="text-body-sm font-medium"
+                          style={{ color: 'var(--text-primary)' }}
+                        >
+                          {activity.user}
+                        </p>
+                        <p
+                          className="text-caption"
+                          style={{ color: 'var(--text-secondary)' }}
+                        >
+                          {activity.action}
+                        </p>
+                        <p
+                          className="text-caption"
+                          style={{ color: 'var(--text-tertiary)' }}
+                        >
+                          <time>{activity.time}</time>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
-            ))}
-          </div>
 
-          {/* Bento Grid */}
-          <div className="mb-6 grid gap-4 md:grid-cols-4 md:grid-rows-2">
-            {/* タスク進捗チャート - 2x2 */}
-            <Card className="md:col-span-2 md:row-span-2">
-              <CardHeader>
-                <CardTitle>タスク進捗</CardTitle>
-                <CardDescription>プロジェクトごとの進捗状況</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {projectProgress.map((project) => (
-                  <div key={project.name}>
-                    <div className="mb-1 flex justify-between text-sm">
-                      <span>{project.name}</span>
-                      <span>{project.progress}%</span>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-secondary">
-                      <div
-                        className="h-2 rounded-full bg-primary"
-                        style={{ width: `${project.progress}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-
-            {/* 最近のアクティビティ - 1x2 */}
-            <Card className="md:col-span-1 md:row-span-2">
-              <CardHeader>
-                <CardTitle>アクティビティ</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {activities.map((activity, i) => (
-                    <div key={i} className="border-l-2 border-muted pl-3">
-                      <p className="text-sm font-medium">{activity.user}</p>
-                      <p className="text-xs text-muted-foreground">{activity.action}</p>
-                      <p className="text-xs text-muted-foreground">{activity.time}</p>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* 今週の予定 - 2x1（だが1x1に変更して空間調整） */}
-            {/* チームメンバー - 1x1 */}
-            <Card className="md:col-span-1 md:row-span-1">
-              <CardHeader className="pb-2">
-                <CardTitle>チームメンバー</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {teamMembers.map((member) => (
-                    <Avatar key={member.name} className="h-8 w-8">
-                      <AvatarFallback>{member.initials}</AvatarFallback>
-                    </Avatar>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+              {/* チームメンバー - 1x1 */}
+              <Card className="bento-item animate-fade-in-up stagger-3">
+                <CardHeader className="p-0 pb-3">
+                  <CardTitle
+                    className="text-title"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    チームメンバー
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <ul
+                    className="flex flex-wrap gap-2"
+                    role="list"
+                    aria-label="チームメンバー一覧"
+                  >
+                    {teamMembers.map((member) => (
+                      <li key={member.name}>
+                        <Avatar
+                          className="h-10 w-10 border-2 border-[var(--glass-border)] hover:border-[var(--accent-blue)] transition-colors cursor-pointer"
+                          title={member.name}
+                        >
+                          <AvatarFallback
+                            className="text-caption font-medium"
+                            style={{
+                              background: 'var(--glass-bg-hover)',
+                              color: 'var(--text-primary)'
+                            }}
+                          >
+                            {member.initials}
+                          </AvatarFallback>
+                        </Avatar>
+                        <span className="sr-only">{member.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
+          </section>
 
           {/* Additional Row */}
-          <div className="mb-6 grid gap-4 md:grid-cols-3">
-            {/* 今週の予定 */}
-            <Card className="md:col-span-2">
+          <section aria-labelledby="schedule-heading" className="mb-6">
+            <h2 id="schedule-heading" className="sr-only">スケジュールとアクション</h2>
+            <div className="grid gap-4 grid-cols-1 md:grid-cols-3">
+              {/* 今週の予定 */}
+              <Card className="bento-item bento-2x1 animate-fade-in-up stagger-1">
+                <CardHeader className="p-0 pb-4">
+                  <CardTitle
+                    className="text-title"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    今週の予定
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <div
+                    className="flex justify-between"
+                    role="list"
+                    aria-label="曜日別タスク数"
+                  >
+                    {weekSchedule.map((day) => (
+                      <div
+                        key={day.day}
+                        className="text-center p-3 rounded-xl glass-thin flex-1 mx-1 first:ml-0 last:mr-0"
+                        role="listitem"
+                      >
+                        <p
+                          className="text-caption font-medium"
+                          style={{ color: 'var(--text-tertiary)' }}
+                        >
+                          {day.day}
+                        </p>
+                        <p
+                          className="text-headline font-bold mt-1"
+                          style={{ color: 'var(--text-primary)' }}
+                          aria-label={`${day.tasks}件のタスク`}
+                        >
+                          {day.tasks}
+                        </p>
+                        <p
+                          className="text-caption"
+                          style={{ color: 'var(--text-tertiary)' }}
+                          aria-hidden="true"
+                        >
+                          タスク
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* クイックアクション */}
+              <Card className="bento-item animate-fade-in-up stagger-2">
+                <CardHeader className="p-0 pb-4">
+                  <CardTitle
+                    className="text-title"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    クイックアクション
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 space-y-3">
+                  <Button className="w-full btn-glass-primary">
+                    新規タスク
+                  </Button>
+                  <Button className="w-full btn-glass">
+                    新規プロジェクト
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </section>
+
+          {/* Tasks Table */}
+          <section aria-labelledby="tasks-heading">
+            <Card className="card-glass animate-fade-in-up">
               <CardHeader>
-                <CardTitle>今週の予定</CardTitle>
+                <CardTitle
+                  id="tasks-heading"
+                  className="text-title"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  タスク一覧
+                </CardTitle>
+                <CardDescription
+                  className="text-body-sm"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  最新のタスク状況
+                </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="flex justify-between">
-                  {weekSchedule.map((day) => (
-                    <div key={day.day} className="text-center">
-                      <p className="text-sm font-medium">{day.day}</p>
-                      <p className="text-2xl font-bold">{day.tasks}</p>
-                      <p className="text-xs text-muted-foreground">タスク</p>
-                    </div>
-                  ))}
+                <div className="overflow-x-auto">
+                  <Table className="table-glass">
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead scope="col">タスク名</TableHead>
+                        <TableHead scope="col">担当者</TableHead>
+                        <TableHead scope="col">ステータス</TableHead>
+                        <TableHead scope="col">期限</TableHead>
+                        <TableHead scope="col">優先度</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {tasks.map((task) => (
+                        <TableRow key={task.name}>
+                          <TableCell
+                            className="font-medium"
+                            style={{ color: 'var(--text-primary)' }}
+                          >
+                            {task.name}
+                          </TableCell>
+                          <TableCell style={{ color: 'var(--text-secondary)' }}>
+                            {task.assignee}
+                          </TableCell>
+                          <TableCell>
+                            <Badge className={getStatusBadgeClass(task.status)}>
+                              {task.status}
+                            </Badge>
+                          </TableCell>
+                          <TableCell style={{ color: 'var(--text-secondary)' }}>
+                            <time dateTime={task.deadline.replace(/\//g, '-')}>
+                              {task.deadline}
+                            </time>
+                          </TableCell>
+                          <TableCell>
+                            <Badge className={getPriorityBadgeClass(task.priority)}>
+                              {task.priority}
+                              <span className="sr-only">優先度</span>
+                            </Badge>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
                 </div>
               </CardContent>
             </Card>
-
-            {/* クイックアクション */}
-            <Card>
-              <CardHeader>
-                <CardTitle>クイックアクション</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <Button className="w-full">新規タスク</Button>
-                <Button variant="outline" className="w-full">新規プロジェクト</Button>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Tasks Table */}
-          <Card>
-            <CardHeader>
-              <CardTitle>タスク一覧</CardTitle>
-              <CardDescription>最新のタスク状況</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>タスク名</TableHead>
-                    <TableHead>担当者</TableHead>
-                    <TableHead>ステータス</TableHead>
-                    <TableHead>期限</TableHead>
-                    <TableHead>優先度</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {tasks.map((task) => (
-                    <TableRow key={task.name}>
-                      <TableCell className="font-medium">{task.name}</TableCell>
-                      <TableCell>{task.assignee}</TableCell>
-                      <TableCell>
-                        <Badge variant={getStatusBadgeVariant(task.status)}>{task.status}</Badge>
-                      </TableCell>
-                      <TableCell>{task.deadline}</TableCell>
-                      <TableCell>
-                        <Badge variant={getPriorityBadgeVariant(task.priority)}>{task.priority}</Badge>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
+          </section>
         </main>
       </div>
     </div>
